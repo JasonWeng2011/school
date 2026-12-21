@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>期末專案</title>
+        <style>
+            #map{
+                border: solid black;
+                width:900px;
+                height:800px;
+                position:relative;
+            }
+            #cube{
+                border: solid black;
+                width: 70px;
+                height:70px;
+                left: 415px;
+                top: 365px;
+                position:absolute;
+            }
+            #wall{
+                border:solid black ;
+                width:80px;
+                height:10px;
+                border-radius:10%;
+                position:absolute;
+                left:410px;
+                top:300px;
+                transform-origin: 400px 450px;
+                
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </style>
+        <script>
+            let cube,wall={}
+            
+            function getElm(id){
+                return document.getElementById(id);
+            }
+            function setPos(obj){
+            obj.style.left=`${obj.pos.x}px`;
+			obj.style.top=`${obj.pos.y}px`;
+            }
+            function cube_move(){
+                if(cube.direct.ArrowUp) {
+				cube.pos.y = Math.max(0, cube.pos.y - 1);
+			} else if(cube.direct.ArrowDown) {
+				cube.pos.y = Math.min(800-60, cube.pos.y + 1);
+			}
+			if(cube.direct.ArrowLeft) {
+				cube.pos.x = Math.max(0, cube.pos.x - 1);
+			} else if(cube.direct.ArrowRight) {
+				cube.pos.x = Math.min(800-40, cube.pos.x + 1);
+			}
+			setPos(cube);
+
+            }
+            function wall_move(){
+                if(wall.direct.a){
+
+                }
+            }
+            function game_init() {
+			cube=getElm("cube");
+            wall=getElm("wall");
+			cube.pos={x:415, y:365};
+			cube.direct={ArrowUp:0, ArrowDown:0, ArrowLeft:0, ArrowRight:0};
+            wall.direct={a:0, d:0};
+			setInterval(cube_move, 1);
+            setInterval(wall_move, 1);
+            }
+            function mykeydown(ev){
+                ev.preventDefault();
+			if(Object.keys(cube.direct).includes(ev.key)) {
+				cube.direct[ev.key]=1;}
+                else if(Object.keys(wall.direct).includes(ev.key)){
+                    wall.direct[ev.key]=1}
+                }
+            }
+            function mykeyup (ev){
+                ev.preventDefault();
+                if(Object.keys(cube.direct).includes(ev.key)){
+                    cube.direct[ev.key]=0;}
+                    else if(Object.keys(wall.direct).includes(ev.key)){
+                    wall.direct[ev.key]=0}
+                }
+                window.addEventListener("load",game_init);
+		        window.addEventListener("keydown",mykeydown);
+		        window.addEventListener("keyup",mykeyup);
+            
+        </script>
+
+
+    </head>
+    <body>
+        
+        <div id="map">
+            <div id="cube"></div>
+            <div id="wall"></div>
+        </div>
+    </body>
+</html>
